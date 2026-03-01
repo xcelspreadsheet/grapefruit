@@ -7,7 +7,7 @@ import Works from './Works';
 function App() {
   return (
     <>
-      <About />
+      {/* <About /> */}
       <Works />
     </>
   );

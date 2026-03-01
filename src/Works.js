@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import Work from './Work';
 import WorkDetail from './WorkDetail';
+import WorkEditorial from './WorkEditorial';
 import debounce from 'lodash.debounce';
 
 const Works = () => {
@@ -17,19 +18,20 @@ const Works = () => {
     }, []);
 
     return (
-        <LayoutGroup>
         <div className="container works">
+        {works.map(work => (
+            <WorkEditorial work={work} setWorkDetail={setWorkDetail} />
+        ))}
 
-        {workDetail && (
+        {/* {workDetail && (
                 <WorkDetail work={workDetail} setWorkDetail={setWorkDetail} />
             )}
             <div className="work-list">
             {works.map(work => (
                 <Work key={"work-" + work.id} work={work} setWorkDetail={setWorkDetail} />
             ))}
-            </div>
+            </div> */}
         </div>
-        </LayoutGroup>
     );
 };
 
